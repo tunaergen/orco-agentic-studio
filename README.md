@@ -1,4 +1,4 @@
-**GitHub Repository:** [orco-agentic-studio] (https://github.com/tunaergen/orco-agentic-studio)
+**GitHub Repository:** [orco-agentic-studio](https://github.com/tunaergen/orco-agentic-studio)
 
 # Orco - Agentic Indie Game Studio
 
