@@ -1,0 +1,26 @@
+import os
+from openai import OpenAI
+from .base_agent import Agent
+
+
+class QAAgent(Agent):
+    def __init__(self):
+        super().__init__(
+            name="QA",
+            model="openai/gpt-oss-120b",
+            prompt_file="prompts/qa.txt",
+        )
+        self._client = OpenAI(
+            base_url="https://api.groq.com/openai/v1",
+            api_key=os.getenv("GROQ_API_KEY")
+        )
+
+    def respond(self, input_text: str) -> str:
+        completion = self._client.chat.completions.create(
+            model=self.model,
+            messages=[
+                {"role": "system", "content": self._system_prompt},
+                {"role": "user", "content": f"Proposal:\n{input_text}"},
+            ],
+        )
+        return completion.choices[0].message.content

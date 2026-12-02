@@ -1,0 +1,61 @@
+
+============================================================
+INCOMING REQUEST: We are developing a 2D visual-novel detective game where every interrogation and observation decision the player makes is logged into a 'Decision Journal', and these logged choices ultimately determine the different endings of the game.
+============================================================
+
+[Game Designer]
+MECHANIC_SUMMARY: Introduce a persistent Decision Journal that records every interrogation choice and observation the player makes, with those entries dynamically influencing narrative branches and final outcomes.  
+JOURNAL_IMPACT: Adds “Interrogation/Observation” entry type to the journal, each entry carrying weight and flags that affect branching logic.  
+PLAYER_EMOTION: Heightened Agency & Suspense.  
+CONTENT_ITEMS_NEEDED: 5 branching dialogue scenes, 8 observation nodes, 12 distinct journal entry templates, 4 conditional ending scripts.  
+DESIGN_RISK: Medium.
+
+[Programmer]
+FEASIBLE: Yes  
+EFFORT_DAYS: 20  
+TECHNICAL_RISK: Medium – dynamic weighting/flag system can lead to complex state‑space and requires careful integration with the existing branching engine.  
+DEPENDENCIES:  
+- Current dialogue/branching system (e.g., Ink, Ren'Py, Yarn, or custom)  
+- Existing save‑load infrastructure (for persisting the journal)  
+- UI framework for 2D overlays (list view, icons, filters)  
+- Asset pipeline for journal entry icons/text templates  
+- Scripting hooks in interrogation and observation modules to emit journal events.
+
+[Art & UI]
+ASSET_COUNT: 10 (Characters 0 / Backgrounds 0 / UI 10)  
+STYLE_FIT: Yes  
+VISUAL_RISK: Medium  
+NOTE: Adding a polished journal overlay is straightforward but must match the game’s existing UI aesthetic to avoid visual dissonance.
+
+[Marketing]
+**CHANNELS:** Steam Store/Update News, Discord (announcements & #dev‑updates), Twitter/X, Instagram Stories/Reels, YouTube (dev‑log video), Newsletter (Mailchimp)  
+
+**EXPECTED_IMPACT:** **High** – The Decision Journal is a central gameplay loop; a visual upgrade directly touches player immersion and will generate strong excitement and discussion.  
+
+**CONTENT_PIECES:**  
+1. **Dev‑log video (90 s)** showing the new polished journal overlay in‑action, with before/after comparison.  
+2. **Three social‑media posts** (static UI screenshots + short 15‑s clips) highlighting key visual tweaks and how they preserve the game’s aesthetic.  
+3. **Discord AMA** with the UI/Art leads (live Q&A + GIFs).  
+4‑5. **Newsletter blurb** (link to dev‑log) and **Steam update description** mirroring the same messaging.  
+
+**MARKETING_RISK:** **Medium** – The visual change must seamlessly match the existing UI style; any perceived inconsistency could trigger criticism from the core community that values visual cohesion. Careful QA screenshots and transparent communication about the design intent will mitigate this risk.
+
+[CEO]
+DECISION: APPROVE
+REASON:
+- The Decision Journal is the core differentiator/USP; polishing its visuals is a high-leverage marketing beat that reinforces our "decisions matter" promise.
+- Asset list (1 video, 3 social posts, AMA, newsletter, Steam post) is scoped tightly to existing channels—no new ad spend or external PR retainer required.
+- Medium risk on visual cohesion is manageable with the proposed QA screenshots and transparent design-intent messaging; the community already expects iterative UI polish.
+ESTIMATED_EFFORT_DAYS: 10
+BUDGET_RISK: Low
+NEXT_STEP: Greenlight the content calendar; have UI/Art leads lock final assets by EOD Friday so Marketing can schedule the dev-log premiere for next Tuesday.
+
+[QA]
+**TEST_CASES:** 18  
+
+**CRITICAL_BUG_RISK:** High – any failure in Decision Journal logging, branching, or persistence can break story outcomes and render the core USP unusable.  
+
+**RELEASE_READY:** Conditional  
+
+**CONDITION:** All Decision Journal functional, persistence, branching‑logic, UI‑visual, localization, and performance tests must pass without critical or show‑stopper bugs before the build is cleared for release.
+
