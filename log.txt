@@ -1,61 +1,58 @@
 
 ============================================================
-INCOMING REQUEST: We are developing a 2D visual-novel detective game where every interrogation and observation decision the player makes is logged into a 'Decision Journal', and these logged choices ultimately determine the different endings of the game.
+INCOMING REQUEST: We are developing a 2D visual-novel detective game where every interrogation and observation decision the player makes is logged into a 'Decision Journal', and these logged choices ultimately determine the different endings of the game.We need to design the core journal UI, create the new character sprites, and design a noir-style interrogation room background.
 ============================================================
 
 [Game Designer]
-MECHANIC_SUMMARY: Introduce a persistent Decision Journal that records every interrogation choice and observation the player makes, with those entries dynamically influencing narrative branches and final outcomes.  
-JOURNAL_IMPACT: Adds “Interrogation/Observation” entry type to the journal, each entry carrying weight and flags that affect branching logic.  
-PLAYER_EMOTION: Heightened Agency & Suspense.  
-CONTENT_ITEMS_NEEDED: 5 branching dialogue scenes, 8 observation nodes, 12 distinct journal entry templates, 4 conditional ending scripts.  
-DESIGN_RISK: Medium.
+MECHANIC_SUMMARY: A persistent “Decision Journal” UI displays each interrogation and observation choice as a timestamped entry, allowing players to review, annotate, and compare their investigative path at any moment.  
+JOURNAL_IMPACT: Adds a **Decision‑Review** type entry that can be revisited to unlock hidden dialogue branches or retroactive clue interpretations.  
+PLAYER_EMOTION: **Empowerment** (the feeling of mastering the case by seeing the impact of every choice).  
+CONTENT_ITEMS_NEEDED: 1 journal UI mock‑up (screen layout), 4 character sprite variations (neutral, skeptical, defensive, confident), 1 noir‑style interrogation room background (layered for lighting effects).  
+DESIGN_RISK: Medium (requires careful UI clarity to avoid information overload and consistent visual integration with the noir aesthetic).
 
 [Programmer]
-FEASIBLE: Yes  
-EFFORT_DAYS: 20  
-TECHNICAL_RISK: Medium – dynamic weighting/flag system can lead to complex state‑space and requires careful integration with the existing branching engine.  
-DEPENDENCIES:  
-- Current dialogue/branching system (e.g., Ink, Ren'Py, Yarn, or custom)  
-- Existing save‑load infrastructure (for persisting the journal)  
-- UI framework for 2D overlays (list view, icons, filters)  
-- Asset pipeline for journal entry icons/text templates  
-- Scripting hooks in interrogation and observation modules to emit journal events.
+FEASIBLE: Partially  
+EFFORT_DAYS: 28  
+TECHNICAL_RISK: Medium – retroactive unlocking of dialogue requires careful state‑management and may conflict with linear save/load flow.  
+DEPENDENCIES: 
+- Existing dialogue/branching engine (e.g., Ren'Py, Ink, or custom VN script)  
+- Persistent save/load system capable of storing per‑choice metadata  
+- UI framework for scrollable lists, timestamps, and annotation input (Unity UI / Ren'Py screen language)  
+- Art assets: journal UI mock‑up, 4 character sprite variations, layered interrogation room background  
+- Scripting glue to map journal entries to triggerable flags or hidden branches.
 
 [Art & UI]
-ASSET_COUNT: 10 (Characters 0 / Backgrounds 0 / UI 10)  
-STYLE_FIT: Yes  
+ASSET_COUNT: 8 (Characters 4, Backgrounds 1, UI 3)  
+STYLE_FIT: Partially  
 VISUAL_RISK: Medium  
-NOTE: Adding a polished journal overlay is straightforward but must match the game’s existing UI aesthetic to avoid visual dissonance.
+NOTE: The journal UI and layered interrogation room fit the detective VN aesthetic but will need careful visual integration to maintain a cohesive noir style.
 
 [Marketing]
-**CHANNELS:** Steam Store/Update News, Discord (announcements & #dev‑updates), Twitter/X, Instagram Stories/Reels, YouTube (dev‑log video), Newsletter (Mailchimp)  
+**CHANNELS:** Steam Store Updates, Discord Announcements, Twitter/X Posts, YouTube Dev Diary, Reddit r/visualnovels  
 
-**EXPECTED_IMPACT:** **High** – The Decision Journal is a central gameplay loop; a visual upgrade directly touches player immersion and will generate strong excitement and discussion.  
+**EXPECTED_IMPACT:** Medium – sharing the art‑pipeline progress keeps the community engaged and reassures them that the noir aesthetic is being refined, but it won’t alone drive large spikes in sales.  
 
 **CONTENT_PIECES:**  
-1. **Dev‑log video (90 s)** showing the new polished journal overlay in‑action, with before/after comparison.  
-2. **Three social‑media posts** (static UI screenshots + short 15‑s clips) highlighting key visual tweaks and how they preserve the game’s aesthetic.  
-3. **Discord AMA** with the UI/Art leads (live Q&A + GIFs).  
-4‑5. **Newsletter blurb** (link to dev‑log) and **Steam update description** mirroring the same messaging.  
+1. Short 30‑second “Asset Spotlight” video (showing one character, the interrogation‑room layer, and UI mock‑ups) → YouTube & Steam Carousel  
+2. Carousel of 4 static concept images with captions explaining integration challenges → Twitter/X & Discord  
+3. Written dev‑log post (≈300‑word) detailing the visual‑risk mitigation plan and how the journal UI will stay true to noir style → Reddit & Discord  
 
-**MARKETING_RISK:** **Medium** – The visual change must seamlessly match the existing UI style; any perceived inconsistency could trigger criticism from the core community that values visual cohesion. Careful QA screenshots and transparent communication about the design intent will mitigate this risk.
+**MARKETING_RISK:** Medium – revealing partially‑fitted assets could set visual expectations that may need adjustment later; clear messaging about “in‑progress integration” is essential to avoid disappointment.
 
 [CEO]
-DECISION: APPROVE
-REASON:
-- The Decision Journal is the core differentiator/USP; polishing its visuals is a high-leverage marketing beat that reinforces our "decisions matter" promise.
-- Asset list (1 video, 3 social posts, AMA, newsletter, Steam post) is scoped tightly to existing channels—no new ad spend or external PR retainer required.
-- Medium risk on visual cohesion is manageable with the proposed QA screenshots and transparent design-intent messaging; the community already expects iterative UI polish.
-ESTIMATED_EFFORT_DAYS: 10
-BUDGET_RISK: Low
-NEXT_STEP: Greenlight the content calendar; have UI/Art leads lock final assets by EOD Friday so Marketing can schedule the dev-log premiere for next Tuesday.
+DECISION: APPROVE  
+REASON:  
+- Minimal production overhead (one short video, four static images, one short post) fits indie bandwidth without pulling critical resources from core detective mechanics or the Decision Journal system.  
+- Regular touchpoints on Steam, Discord, and Reddit are strategically high-priority for wishlist conversion and community retention in the niche visual-novel genre.  
+- Medium expectation risk is manageable if all WIP assets carry explicit “in‑progress integration” disclaimers during publishing.  
+
+ESTIMATED_EFFORT_DAYS: 5  
+BUDGET_RISK: Low  
+NEXT_STEP: Assign the community lead to draft WIP disclaimer copy and schedule the Asset Spotlight for the next Steam store update cycle.
 
 [QA]
-**TEST_CASES:** 18  
-
-**CRITICAL_BUG_RISK:** High – any failure in Decision Journal logging, branching, or persistence can break story outcomes and render the core USP unusable.  
-
-**RELEASE_READY:** Conditional  
-
-**CONDITION:** All Decision Journal functional, persistence, branching‑logic, UI‑visual, localization, and performance tests must pass without critical or show‑stopper bugs before the build is cleared for release.
+TEST_CASES: 12  
+CRITICAL_BUG_RISK: Medium – the Decision Journal can desync if save‑state serialization is corrupted during rapid choice toggling.  
+RELEASE_READY: Conditional  
+CONDITION: All decision‑journal serialization edge cases (simultaneous saves, rollback after load, and corrupted save file handling) must pass automated regression tests and manual stress‑testing before launch.
 
