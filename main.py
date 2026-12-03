@@ -24,4 +24,6 @@ if __name__ == "__main__":
         "We are developing a 2D visual-novel detective game where every interrogation "
         "and observation decision the player makes is logged into a 'Decision Journal', "
         "and these logged choices ultimately determine the different endings of the game."
+        "We need to design the core journal UI, create the new character sprites, "
+        "and design a noir-style interrogation room background."
     )
